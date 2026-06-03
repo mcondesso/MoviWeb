@@ -10,7 +10,7 @@ if not api_key:
     raise RuntimeError("OMDB_API_KEY not found in .env file.")
 
 
-def fetch_movie_details(movie_title):
+def fetch_movie_details(movie_title: str) -> dict:
     """
     Fetches movie details (Year, Director, and Poster URL) from OMDB API.
 
@@ -34,8 +34,7 @@ def fetch_movie_details(movie_title):
         data = response.json()
 
         if data.get("Response") == "False":
-            print(f"Error: {data.get('Error')}")
-            return None
+            raise requests.exceptions.RequestException(data.get("Error"))
 
         movie_details = {
             "title": data.get("Title"),
@@ -43,8 +42,9 @@ def fetch_movie_details(movie_title):
             "director": data.get("Director"),
             "cover_url": data.get("Poster"),
         }
-        return movie_details
+        print(f"Fetched details for '{movie_title}': {movie_details}")
 
     except requests.exceptions.RequestException as error:
         print(f"Request failed: {error}")
-        return None
+
+    return movie_details

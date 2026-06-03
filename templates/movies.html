@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block title %}Movies for {{ user.name }} - MovieApp{% endblock %}
+
+{% block content %}
+  <div class="page-header-row">
+    <h1 class="page-title">{{ user.name }}'s Movies</h1>
+    <a class="btn home-btn" href="{{ url_for('index') }}">Home</a>
+  </div>
+
+  <div class="movies-grid">
+    {% for movie in movies %}
+    <article class="card movie-card">
+      {% if movie.cover_url %}
+      <div class="movie-cover-wrap">
+        <img src="{{ movie.cover_url }}" alt="{{ movie.title }} cover" class="movie-cover">
+      </div>
+      {% endif %}
+
+      <div class="movie-card-body">
+        <h2 class="movie-title">{{ movie.title }}</h2>
+        {% if movie.year or movie.director %}
+        <div class="movie-meta">
+          {% if movie.year %}
+          <div class="movie-meta-item">Year: {{ movie.year }}</div>
+          {% endif %}
+          {% if movie.director %}
+          <div class="movie-meta-item">Director: {{ movie.director }}</div>
+          {% endif %}
+        </div>
+        {% endif %}
+
+        <div class="movie-actions">
+          <form action="{{ url_for('update_movie', user_id=user.id, movie_id=movie.id) }}" method="post" class="movie-update-form">
+            <input name="title" type="text" value="{{ movie.title }}" required>
+            <button class="btn update-btn" type="submit">Update</button>
+          </form>
+          <form action="{{ url_for('delete_movie', user_id=user.id, movie_id=movie.id) }}" method="post" class="movie-delete-form">
+            <button class="btn delete-btn" type="submit">Delete</button>
+          </form>
+        </div>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+
+  <section class="card add-movie-card">
+    <h2>Add Movie for {{ user.name }}</h2>
+    <form class="add-movie-form" action="{{ url_for('add_movie', user_id=user.id) }}" method="post">
+      <input name="title" type="text" placeholder="Title" required>
+      <button class="btn add-btn" type="submit">Add Movie</button>
+    </form>
+  </section>
+
+{% endblock %}
