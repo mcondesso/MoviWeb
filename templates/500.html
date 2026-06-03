@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+
+{% block title %}Server Error - MovieApp{% endblock %}
+
+{% block content %}
+  <section class="card error-card">
+    <h1>500 - Server Error</h1>
+    <p>Something went wrong on our end. Please try again later.</p>
+    <a class="btn add-btn" href="{{ url_for('index') }}">Back to Home</a>
+  </section>
+{% endblock %}
