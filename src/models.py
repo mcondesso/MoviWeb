@@ -11,6 +11,8 @@ movie_user = db.Table(
 
 
 class User(db.Model):
+    __tablename__ = "users"
+
     id = db.Column(db.Integer, primary_key=True)
     name = db.Column(db.String(100), nullable=False)
     movies = db.relationship(
@@ -21,6 +23,8 @@ class User(db.Model):
 
 
 class Movie(db.Model):
+    __tablename__ = "movies"
+
     id = db.Column(db.Integer, primary_key=True)
     title = db.Column(db.String(200), nullable=False)
     year = db.Column(db.Integer, nullable=True)
