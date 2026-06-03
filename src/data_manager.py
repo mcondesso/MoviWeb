@@ -36,9 +36,9 @@ class DataManager:
         return False
 
     # Movie operations
-    def get_movies(self):
-        """Return all movies."""
-        return Movie.query.all()
+    def get_movies_by_user_id(self, user_id):
+        """Return all movies for a specific user."""
+        return Movie.query.filter_by(user_id=user_id).all()
 
     def create_movie(self, title, year, director, cover_url, user_id):
         """Create a new movie and assign it to an existing user.
