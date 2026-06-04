@@ -15,9 +15,11 @@ class User(db.Model):
 
     def to_dict(self):
         """Return a serializable dict for this user."""
-        data = {"id": self.id, "name": self.name}
-        data["movies"] = [movie.to_dict() for movie in self.movies]
-        return data
+        return {
+            "id": self.id,
+            "name": self.name,
+            "movies": [movie.to_dict() for movie in self.movies],
+        }
 
 
 class Movie(db.Model):
@@ -27,7 +29,7 @@ class Movie(db.Model):
     title = db.Column(db.String(200), nullable=False)
     year = db.Column(db.Integer, nullable=True)
     director = db.Column(db.String(200), nullable=True)
-    cover_url = db.Column(db.String(255), nullable=True)
+    cover_url = db.Column(db.String(500), nullable=True)
 
     # One-to-many: a movie belongs to a single user
     user_id = db.Column(db.Integer, db.ForeignKey("users.id"), nullable=False)
@@ -38,7 +40,7 @@ class Movie(db.Model):
 
     def to_dict(self):
         """Return a serializable dict for this movie."""
-        data = {
+        return {
             "id": self.id,
             "title": self.title,
             "year": self.year,
@@ -46,4 +48,3 @@ class Movie(db.Model):
             "cover_url": self.cover_url,
             "user": self.user.name,
         }
-        return data

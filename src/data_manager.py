@@ -1,7 +1,16 @@
-from src.models import db, User, Movie
+from sqlalchemy.exc import SQLAlchemyError
+
+from src.models import db, Movie, User
 
 
 class DataManager:
+    def _commit(self):
+        try:
+            db.session.commit()
+        except SQLAlchemyError:
+            db.session.rollback()
+            raise
+
     # User operations
     def get_users(self):
         """Return all users."""
@@ -9,9 +18,13 @@ class DataManager:
 
     def create_user(self, name):
         """Create a new user and persist it."""
+        name = name.strip() if name else None
+        if not name:
+            return None
+
         new_user = User(name=name)
         db.session.add(new_user)
-        db.session.commit()
+        self._commit()
         return new_user
 
     def get_user(self, user_id):
@@ -21,9 +34,11 @@ class DataManager:
     def update_user(self, user_id, name):
         """Update a user's name and commit the change."""
         user = User.query.get(user_id)
-        if user:
-            user.name = name
-            db.session.commit()
+        if user and name:
+            name = name.strip()
+            if name:
+                user.name = name
+                self._commit()
         return user
 
     def delete_user(self, user_id):
@@ -31,7 +46,7 @@ class DataManager:
         user = User.query.get(user_id)
         if user:
             db.session.delete(user)
-            db.session.commit()
+            self._commit()
             return True
         return False
 
@@ -41,10 +56,11 @@ class DataManager:
         return Movie.query.filter_by(user_id=user_id).all()
 
     def create_movie(self, title, year, director, cover_url, user_id):
-        """Create a new movie and assign it to an existing user.
+        """Create a new movie and assign it to an existing user."""
+        title = title.strip() if title else None
+        if not title:
+            return None
 
-        The movie is persisted with a foreign-key reference to the user.
-        """
         user = User.query.get(user_id)
         if user is None:
             return None
@@ -52,12 +68,12 @@ class DataManager:
         new_movie = Movie(
             title=title,
             year=year,
-            director=director,
-            cover_url=cover_url,
+            director=director.strip() if director else None,
+            cover_url=cover_url.strip() if cover_url else None,
             user=user,
         )
         db.session.add(new_movie)
-        db.session.commit()
+        self._commit()
         return new_movie
 
     def get_movie(self, movie_id):
@@ -71,23 +87,23 @@ class DataManager:
         movie = Movie.query.get(movie_id)
         if movie:
             if title is not None:
-                movie.title = title
+                new_title = title.strip()
+                if new_title:
+                    movie.title = new_title
             if year is not None:
                 movie.year = year
             if director is not None:
-                movie.director = director
+                movie.director = director.strip() or None
             if cover_url is not None:
-                movie.cover_url = cover_url
-            db.session.commit()
+                movie.cover_url = cover_url.strip() or None
+            self._commit()
         return movie
 
     def delete_movie(self, movie_id):
-        """Delete a movie and remove it from its user's movie list."""
+        """Delete a movie from its user's list."""
         movie = Movie.query.get(movie_id)
         if movie:
-            if movie.user is not None and movie in movie.user.movies:
-                movie.user.movies.remove(movie)
             db.session.delete(movie)
-            db.session.commit()
+            self._commit()
             return True
         return False
