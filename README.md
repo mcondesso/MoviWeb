@@ -25,6 +25,12 @@ A simple Flask movie collection application for managing users and their favorit
    pip install -r requirements.txt
    ```
 
+4. Create a `.env` file with your OMDB API key:
+   ```bash
+   OMDB_API_KEY=your_api_key_here
+   SECRET_KEY=a-secure-random-secret
+   ```
+
 ## Usage
 
 Run the application:
@@ -37,3 +43,5 @@ Open your browser at `http://127.0.0.1:5000` and use the site to:
 - Browse each user's movies
 - Add and delete movies
 - Update movie titles directly from the movie list
+
+The SQLite database file is prepopulated with some example users and movies.

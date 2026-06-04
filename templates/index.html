@@ -5,6 +5,10 @@
 {% block content %}
   <h1 class="page-title">Users</h1>
 
+  {% if not users %}
+    <p class="empty-state">No users yet. Add a user to start building your movie library.</p>
+  {% endif %}
+
   <div class="users-grid">
     {% for user in users %}
     <article class="card user-card">
@@ -17,6 +21,7 @@
   <section class="card add-user-card">
     <h2>Add New User</h2>
     <form class="add-user-form" action="{{ url_for('create_user') }}" method="post">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
       <input name="name" type="text" placeholder="User name" required>
       <button class="btn add-btn" type="submit">Add User</button>
     </form>

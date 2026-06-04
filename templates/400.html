@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+
+{% block title %}Bad Request - MovieApp{% endblock %}
+
+{% block content %}
+  <section class="card error-card">
+    <h1>400 - Bad Request</h1>
+    <p>We could not understand your request. Please try again and make sure all required fields are filled correctly.</p>
+    <a class="btn add-btn" href="{{ url_for('index') }}">Back to Home</a>
+  </section>
+{% endblock %}
